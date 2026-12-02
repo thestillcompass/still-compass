@@ -9,12 +9,14 @@ type AuthModalProps = {
   isOpen: boolean;
   onClose: () => void;
   redirectTo?: string;
+  mode?: "reflection" | "account";
 };
 
 export default function AuthModal({
   isOpen,
   onClose,
   redirectTo,
+  mode = "reflection",
 }: AuthModalProps) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "sent" | "error">(
@@ -74,12 +76,8 @@ const callbackUrl =
     }
 
     trackEvent("magic_link_requested", {
-  source: "auth_modal",
-});
-
-trackEvent("magic_link_requested", {
-  source: "auth_modal",
-});
+      source: "auth_modal",
+    });
 
     setStatus("sent");
     setMessage("Check your email. Your private sign-in link is on its way.");
@@ -91,10 +89,12 @@ trackEvent("magic_link_requested", {
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
             <p className="text-sm uppercase tracking-[0.22em] text-[#C89B3C]">
-              Save your reflection
+              {mode === "account" ? "My Compass" : "Save your reflection"}
             </p>
             <h2 className="mt-2 text-2xl font-semibold text-[#2C3E50]">
-              Come back to this anytime.
+              {mode === "account"
+                ? "Welcome back."
+                : "Come back to this anytime."}
             </h2>
           </div>
 
@@ -137,9 +137,9 @@ trackEvent("magic_link_requested", {
         {status !== "sent" ? (
           <form onSubmit={handleMagicLinkSubmit} className="space-y-4">
             <p className="leading-7 text-[#23303D]/80">
-  Enter your email and we’ll send you a private sign-in link. Your
-  reflection will be saved to your own account, so you can come back to
-  it later.
+              {mode === "account"
+                ? "Enter your email and we’ll send you a private sign-in link to My Compass."
+                : "Enter your email and we’ll send you a private sign-in link. Your reflection will be saved to your own account, so you can come back to it later."}
 </p>
 
 <p className="mt-3 text-sm leading-6 text-[#23303D]/65">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SiteHeader from "@/components/SiteHeader";
+import AuthModal from "@/components/AuthModal";
 import SiteFooter from "@/components/SiteFooter";
 import { supabaseClient } from "@/lib/supabaseClient";
 import { trackEvent } from "@/lib/analytics";
@@ -46,6 +47,7 @@ type JourneyReflection = {
 // Link only to journey routes that have been published.
 const journeyPaths: Record<string, string> = {
   "through-the-valley": "/journeys/through-the-valley",
+  "when-god-seems-silent": "/journeys/when-god-seems-silent",
 };
 
 type DashboardStatus = "loading" | "signed-out" | "ready" | "error";
@@ -62,6 +64,7 @@ function formatDate(dateString: string | null) {
 
 export default function DashboardPage() {
   const [status, setStatus] = useState<DashboardStatus>("loading");
+  const [isAccountSignInOpen, setIsAccountSignInOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [userId, setUserId] = useState("");
 
@@ -392,25 +395,25 @@ function openAnswerForm(entry: JournalEntry) {
 {status === "signed-out" && (
           <div className="rounded-3xl border border-[#C89B3C]/25 bg-[#FFFDF9] p-8 shadow-sm md:p-10">
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#C89B3C]">
-              Sign in needed
+              My Compass
             </p>
-
             <h2 className="mt-3 text-3xl font-semibold text-[#2C3E50]">
-              Sign in from a saved reflection.
+              Welcome back.
             </h2>
-
             <p className="mt-4 max-w-2xl text-lg leading-8 text-[#23303D]/75">
-               My Compass is where your saved reflections and answered-prayer reminders
-              appear. To begin, choose a situation, write a reflection, and save it with a
-              private magic link.
+              Sign in to return to your saved reflections, Scripture journeys,
+              and answered-prayer reminders. You don't need to write a new reflection first.
             </p>
-
-            <Link
-              href="/situations"
+            <button
+              type="button"
+              onClick={() => setIsAccountSignInOpen(true)}
               className="mt-7 inline-flex rounded-full bg-[#2C3E50] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
             >
-              Browse situations
-            </Link>
+              Sign in to My Compass
+            </button>
+            <p className="mt-5 text-sm leading-6 text-[#23303D]/65">
+              Just visiting? You can continue reading without signing in.
+            </p>
           </div>
         )}
 
@@ -812,6 +815,11 @@ function openAnswerForm(entry: JournalEntry) {
       </section>
 
       <SiteFooter />
+      <AuthModal
+        isOpen={isAccountSignInOpen && status === "signed-out"}
+        onClose={() => setIsAccountSignInOpen(false)}
+        mode="account"
+      />
     </main>
   );
 }

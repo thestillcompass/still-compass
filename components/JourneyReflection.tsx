@@ -8,6 +8,7 @@ import { startGoogleSignIn } from "@/lib/googleSignIn";
 type Props = {
   journeySlug: string;
   journeyTitle: string;
+  reflectionHeading?: string;
 };
 
 type EmailDraft = {
@@ -30,6 +31,7 @@ function normalizeEmail(value: string) {
 export default function JourneyReflection({
   journeySlug,
   journeyTitle,
+  reflectionHeading = "What are you carrying through this valley?",
 }: Props) {
   const [reflection, setReflection] = useState("");
   const [userId, setUserId] = useState<string | null>(null);
@@ -534,8 +536,8 @@ export default function JourneyReflection({
       </p>
 
       <h2 className="mt-4 text-3xl font-semibold text-[#2C3E50]">
-        What are you carrying through this valley?
-      </h2>
+  {reflectionHeading}
+</h2>
 
       <p className="mt-4 leading-8 text-[#23303D]/75">
         Write freely. You only need to
